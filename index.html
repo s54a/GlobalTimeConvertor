@@ -10,8 +10,13 @@
     </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Global Time Converter</title>
-    <link rel="stylesheet" href="styles.css" />
+    <title>Global Time Converter — 24h World Time &amp; Market Instrument</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
     <link
       rel="icon"
       type="image/png"
@@ -19,390 +24,171 @@
     />
   </head>
   <body>
-    <!-- <div id="blob"></div> -->
-    <h1>Global Time Converter</h1>
-    <div class="container" id="container">
-      <div class="timezone-selector">
-        <label class="ps2" for="timezone">Current Timezone</label>
-        <select id="timezone" name="timezone">
-          <option value="5.5" data-timezoneLocalString="Asia/Kolkata" selected>
-            India UTC + 05:30
-          </option>
-          <option value="-12" data-timezoneLocalString="Pacific/Kwajalein">
-            Baker Island UTC − 12:00
-          </option>
-          <option value="-11" data-timezoneLocalString="Pacific/Midway">
-            Midway Atoll UTC − 11:00
-          </option>
-          <option value="-10" data-timezoneLocalString="Pacific/Honolulu">
-            Honolulu UTC − 10:00
-          </option>
-          <option value="-9.5" data-timezoneLocalString="Pacific/Marquesas">
-            Marquesas Islands UTC − 09:30
-          </option>
-          <option value="-9" data-timezoneLocalString="America/Anchorage">
-            Anchorage UTC − 09:00
-          </option>
-          <option value="-8" data-timezoneLocalString="America/Los_Angeles">
-            Los Angeles UTC − 08:00
-          </option>
-          <option value="-7" data-timezoneLocalString="America/Denver">
-            Denver UTC − 07:00
-          </option>
-          <option value="-6" data-timezoneLocalString="America/Chicago">
-            Chicago UTC − 06:00
-          </option>
-          <option value="-5" data-timezoneLocalString="America/New_York">
-            New York UTC − 05:00
-          </option>
-          <option value="-4.5" data-timezoneLocalString="America/Caracas">
-            Caracas UTC − 04:30
-          </option>
-          <option value="-4" data-timezoneLocalString="America/Santiago">
-            Santiago UTC − 04:00
-          </option>
-          <option value="-3.5" data-timezoneLocalString="America/St_Johns">
-            St. John's UTC − 03:30
-          </option>
-          <option
-            value="-3"
-            data-timezoneLocalString="America/Argentina/Buenos_Aires"
+    <div class="grain-overlay" aria-hidden="true"></div>
+
+    <div class="shell">
+      <header class="masthead">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <span class="brand-mark-dot"></span>
+          </div>
+          <div>
+            <h1 class="brand-title">Global Time Converter</h1>
+            <p class="brand-subtitle">
+              24-hour world time &amp; market overlap instrument
+            </p>
+          </div>
+        </div>
+
+        <div class="masthead-right">
+          <div class="live-reference" aria-live="polite">
+            <span class="live-label">YOUR LOCAL CLOCK</span>
+            <span class="live-clock" id="my-live-clock">--:--:--</span>
+            <span class="live-tz" id="my-live-tz">Asia/Kolkata</span>
+          </div>
+          <a
+            class="github-link"
+            href="https://github.com/s54a/GlobalTimeConvertor"
+            target="_blank"
+            rel="noopener noreferrer"
           >
-            Buenos Aires UTC − 03:00
-          </option>
-          <option value="-2" data-timezoneLocalString="America/Noronha">
-            Fernando de Noronha UTC − 02:00
-          </option>
-          <option value="-1" data-timezoneLocalString="Atlantic/Azores">
-            Azores UTC − 01:00
-          </option>
-          <option value="0" data-timezoneLocalString="Europe/London">
-            London UTC + 00:00
-          </option>
-          <option value="1" data-timezoneLocalString="Europe/Paris">
-            Paris UTC + 01:00
-          </option>
-          <option value="2" data-timezoneLocalString="Europe/Athens">
-            Athens UTC + 02:00
-          </option>
-          <option value="3" data-timezoneLocalString="Europe/Moscow">
-            Moscow UTC + 03:00
-          </option>
-          <option value="3.5" data-timezoneLocalString="Asia/Tehran">
-            Tehran UTC + 03:30
-          </option>
-          <option value="4" data-timezoneLocalString="Asia/Dubai">
-            Dubai UTC + 04:00
-          </option>
-          <option value="4.5" data-timezoneLocalString="Asia/Kabul">
-            Kabul UTC + 04:30
-          </option>
-          <option value="5" data-timezoneLocalString="Asia/Karachi">
-            Karachi UTC + 05:00
-          </option>
-          <option value="5.75" data-timezoneLocalString="Asia/Kathmandu">
-            Kathmandu UTC + 05:45
-          </option>
-          <option value="6" data-timezoneLocalString="Asia/Dhaka">
-            Dhaka UTC + 06:00
-          </option>
-          <option value="6.5" data-timezoneLocalString="Asia/Yangon">
-            Yangon UTC + 06:30
-          </option>
-          <option value="7" data-timezoneLocalString="Asia/Bangkok">
-            Bangkok UTC + 07:00
-          </option>
-          <option value="8" data-timezoneLocalString="Asia/Singapore">
-            Singapore UTC + 08:00
-          </option>
-          <option value="8.75" data-timezoneLocalString="Australia/Eucla">
-            Eucla UTC + 08:45
-          </option>
-          <option value="9" data-timezoneLocalString="Asia/Tokyo">
-            Tokyo UTC + 09:00
-          </option>
-          <option value="9.5" data-timezoneLocalString="Australia/Adelaide">
-            Adelaide UTC + 09:30
-          </option>
-          <option value="10" data-timezoneLocalString="Australia/Sydney">
-            Sydney UTC + 10:00
-          </option>
-          <option value="10.5" data-timezoneLocalString="Australia/Lord_Howe">
-            Lord Howe Island UTC + 10:30
-          </option>
-          <option value="11" data-timezoneLocalString="Asia/Vladivostok">
-            Vladivostok UTC + 11:00
-          </option>
-          <option value="12" data-timezoneLocalString="Pacific/Auckland">
-            Auckland UTC + 12:00
-          </option>
-          <option value="12.75" data-timezoneLocalString="Pacific/Chatham">
-            Chatham Islands UTC + 12:45
-          </option>
-          <option value="13" data-timezoneLocalString="Pacific/Tongatapu">
-            Tongatapu UTC + 13:00
-          </option>
-          <option value="14" data-timezoneLocalString="Pacific/Kiritimati">
-            Kiritimati UTC + 14:00
-          </option>
-        </select>
-      </div>
+            GitHub
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+              <path d="M2.5 9.5L9.5 2.5M9.5 2.5H4M9.5 2.5V8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+      </header>
 
-      <div class="set-timer">
-        <div class="innerDiv">
-          <div class="labelInputDiv labelInputDiv1">
-            <label class="ps2" for="start-time">Start Time</label>
-            <input
-              type="time"
-              id="start-time"
-              name="start-time"
-              placeholder="HH:MM"
-              value="09:00"
-              required
-            />
+      <section class="control-deck" aria-label="Time conversion controls">
+        <div class="deck-panel deck-primary">
+          <div class="panel-header">
+            <span class="panel-kicker">01 · Reference Schedule</span>
+            <span class="shift-badge" id="shift-duration">8h 00m window</span>
           </div>
-          <div class="labelInputDiv labelInputDiv2">
-            <label class="ps2" for="end-time">End Time</label>
-            <input
-              type="time"
-              id="end-time"
-              name="end-time"
-              placeholder="HH:MM"
-              value="17:00"
-              required
-            />
+
+          <div class="field-group field-tz">
+            <label class="field-label" for="timezone">Your Timezone</label>
+            <div class="tz-row">
+              <select id="timezone" name="timezone"></select>
+              <button
+                type="button"
+                id="auto-detect-tz"
+                class="btn-ghost"
+                title="Detect your browser timezone"
+              >
+                Detect
+              </button>
+            </div>
+          </div>
+
+          <div class="time-pair">
+            <div class="field-group">
+              <label class="field-label" for="start-time">Workday Start</label>
+              <input
+                type="time"
+                id="start-time"
+                name="start-time"
+                value="09:00"
+                required
+              />
+            </div>
+            <div class="time-connector" aria-hidden="true">→</div>
+            <div class="field-group">
+              <label class="field-label" for="end-time">Workday End</label>
+              <input
+                type="time"
+                id="end-time"
+                name="end-time"
+                value="17:00"
+                required
+              />
+            </div>
           </div>
         </div>
+
+        <div class="deck-panel deck-secondary">
+          <div class="panel-header">
+            <span class="panel-kicker">02 · Add Custom Place</span>
+          </div>
+
+          <div id="add-city-form" class="add-form">
+            <div class="field-group">
+              <label class="field-label" for="city-name">City or Exchange</label>
+              <input
+                type="text"
+                id="city-name"
+                placeholder="e.g. Lisbon"
+                autocomplete="off"
+              />
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="city-offset">Timezone</label>
+              <select id="city-offset" name="city-offset"></select>
+            </div>
+
+            <button type="button" id="addCity" class="btn-primary">
+              + Add to Board
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="toolbar" aria-label="Filter and search dials">
+        <div class="filter-pills" role="tablist" aria-label="Card filter">
+          <button type="button" class="filter-pill is-active" data-filter="all" role="tab" aria-selected="true">
+            All <span class="pill-count" data-count="all">0</span>
+          </button>
+          <button type="button" class="filter-pill" data-filter="cities" role="tab" aria-selected="false">
+            Cities <span class="pill-count" data-count="cities">0</span>
+          </button>
+          <button type="button" class="filter-pill" data-filter="markets" role="tab" aria-selected="false">
+            Markets <span class="pill-count" data-count="markets">0</span>
+          </button>
+          <button type="button" class="filter-pill" data-filter="open" role="tab" aria-selected="false">
+            <span class="pill-live-dot" aria-hidden="true"></span>
+            Open Now <span class="pill-count" data-count="open">0</span>
+          </button>
+        </div>
+
+        <div class="toolbar-right">
+          <div class="search-wrap">
+            <svg class="search-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <circle cx="7" cy="7" r="4.75" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M10.75 10.75L14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            <input
+              type="search"
+              id="search-input"
+              class="search-input"
+              placeholder="Filter cities, markets, TZ…"
+              aria-label="Filter cities, markets, or timezones"
+            />
+          </div>
+          <button type="button" id="reset-defaults" class="btn-ghost btn-reset">
+            Reset
+          </button>
+        </div>
+      </section>
+
+      <div class="dial-legend" aria-hidden="true">
+        <span class="legend-item"><span class="legend-swatch swatch-city"></span>City working window</span>
+        <span class="legend-item"><span class="legend-swatch swatch-market"></span>Market session</span>
+        <span class="legend-item"><span class="legend-swatch swatch-now"></span>Your current time</span>
+        <span class="legend-item"><span class="legend-swatch swatch-night"></span>Night (18–06)</span>
+        <span class="legend-note" id="summary-note">DST-adjusted in your timezone</span>
       </div>
 
-      <h2>Add City</h2>
-      <div id="add-city-form">
-        <div class="innerDiv">
-          <label class="ps2" for="city-name">City Name</label>
-          <input type="text" id="city-name" placeholder="City" />
-        </div>
-        <div class="innerDiv selectInnerDiv">
-          <label class="ps2" for="city-offset">City Timezone</label>
-          <select id="city-offset" name="city-offset">
-            <option
-              value="-12"
-              data-timezoneLocalStringForAddCity="Pacific/Kwajalein"
-            >
-              Baker Island UTC − 12:00
-            </option>
-            <option
-              value="-11"
-              data-timezoneLocalStringForAddCity="Pacific/Midway"
-            >
-              Midway Atoll UTC − 11:00
-            </option>
-            <option
-              value="-10"
-              data-timezoneLocalStringForAddCity="Pacific/Honolulu"
-            >
-              Honolulu UTC − 10:00
-            </option>
-            <option
-              value="-9.5"
-              data-timezoneLocalStringForAddCity="Pacific/Marquesas"
-            >
-              Marquesas Islands UTC − 09:30
-            </option>
-            <option
-              value="-9"
-              data-timezoneLocalStringForAddCity="America/Anchorage"
-            >
-              Anchorage UTC − 09:00
-            </option>
-            <option
-              value="-8"
-              data-timezoneLocalStringForAddCity="America/Los_Angeles"
-            >
-              Los Angeles UTC − 08:00
-            </option>
-            <option
-              value="-7"
-              data-timezoneLocalStringForAddCity="America/Denver"
-            >
-              Denver UTC − 07:00
-            </option>
-            <option
-              value="-6"
-              data-timezoneLocalStringForAddCity="America/Chicago"
-            >
-              Chicago UTC − 06:00
-            </option>
-            <option
-              value="-5"
-              data-timezoneLocalStringForAddCity="America/New_York"
-            >
-              New York UTC − 05:00
-            </option>
-            <option
-              value="-4.5"
-              data-timezoneLocalStringForAddCity="America/Caracas"
-            >
-              Caracas UTC − 04:30
-            </option>
-            <option
-              value="-4"
-              data-timezoneLocalStringForAddCity="America/Santiago"
-            >
-              Santiago UTC − 04:00
-            </option>
-            <option
-              value="-3.5"
-              data-timezoneLocalStringForAddCity="America/St_Johns"
-            >
-              St. John's UTC − 03:30
-            </option>
-            <option
-              value="-3"
-              data-timezoneLocalStringForAddCity="America/Argentina/Buenos_Aires"
-            >
-              Buenos Aires UTC − 03:00
-            </option>
-            <option
-              value="-2"
-              data-timezoneLocalStringForAddCity="America/Noronha"
-            >
-              Fernando de Noronha UTC − 02:00
-            </option>
-            <option
-              value="-1"
-              data-timezoneLocalStringForAddCity="Atlantic/Azores"
-            >
-              Azores UTC − 01:00
-            </option>
-            <option
-              value="0"
-              data-timezoneLocalStringForAddCity="Europe/London"
-            >
-              London UTC + 00:00
-            </option>
-            <option value="1" data-timezoneLocalStringForAddCity="Europe/Paris">
-              Paris UTC + 01:00
-            </option>
-            <option
-              value="2"
-              data-timezoneLocalStringForAddCity="Europe/Athens"
-            >
-              Athens UTC + 02:00
-            </option>
-            <option
-              value="3"
-              data-timezoneLocalStringForAddCity="Europe/Moscow"
-            >
-              Moscow UTC + 03:00
-            </option>
-            <option
-              value="3.5"
-              data-timezoneLocalStringForAddCity="Asia/Tehran"
-            >
-              Tehran UTC + 03:30
-            </option>
-            <option value="4" data-timezoneLocalStringForAddCity="Asia/Dubai">
-              Dubai UTC + 04:00
-            </option>
-            <option value="4.5" data-timezoneLocalStringForAddCity="Asia/Kabul">
-              Kabul UTC + 04:30
-            </option>
-            <option value="5" data-timezoneLocalStringForAddCity="Asia/Karachi">
-              Karachi UTC + 05:00
-            </option>
-            <option
-              value="5.5"
-              data-timezoneLocalStringForAddCity="Asia/Kolkata"
-            >
-              India UTC + 05:30
-            </option>
-            <option
-              value="5.75"
-              data-timezoneLocalStringForAddCity="Asia/Kathmandu"
-            >
-              Kathmandu UTC + 05:45
-            </option>
-            <option value="6" data-timezoneLocalStringForAddCity="Asia/Dhaka">
-              Dhaka UTC + 06:00
-            </option>
-            <option
-              value="6.5"
-              data-timezoneLocalStringForAddCity="Asia/Yangon"
-            >
-              Yangon UTC + 06:30
-            </option>
-            <option value="7" data-timezoneLocalStringForAddCity="Asia/Bangkok">
-              Bangkok UTC + 07:00
-            </option>
-            <option
-              value="8"
-              data-timezoneLocalStringForAddCity="Asia/Singapore"
-            >
-              Singapore UTC + 08:00
-            </option>
-            <option
-              value="8.75"
-              data-timezoneLocalStringForAddCity="Australia/Eucla"
-            >
-              Eucla UTC + 08:45
-            </option>
-            <option value="9" data-timezoneLocalStringForAddCity="Asia/Tokyo">
-              Tokyo UTC + 09:00
-            </option>
-            <option
-              value="9.5"
-              data-timezoneLocalStringForAddCity="Australia/Adelaide"
-            >
-              Adelaide UTC + 09:30
-            </option>
-            <option
-              value="10"
-              data-timezoneLocalStringForAddCity="Australia/Sydney"
-            >
-              Sydney UTC + 10:00
-            </option>
-            <option
-              value="10.5"
-              data-timezoneLocalStringForAddCity="Australia/Lord_Howe"
-            >
-              Lord Howe Island UTC + 10:30
-            </option>
-            <option
-              value="11"
-              data-timezoneLocalStringForAddCity="Asia/Vladivostok"
-            >
-              Vladivostok UTC + 11:00
-            </option>
-            <option
-              value="12"
-              data-timezoneLocalStringForAddCity="Pacific/Auckland"
-            >
-              Auckland UTC + 12:00
-            </option>
-            <option
-              value="12.75"
-              data-timezoneLocalStringForAddCity="Pacific/Chatham"
-            >
-              Chatham Islands UTC + 12:45
-            </option>
-            <option
-              value="13"
-              data-timezoneLocalStringForAddCity="Pacific/Tongatapu"
-            >
-              Tongatapu UTC + 13:00
-            </option>
-            <option
-              value="14"
-              data-timezoneLocalStringForAddCity="Pacific/Kiritimati"
-            >
-              Kiritimati UTC + 14:00
-            </option>
-          </select>
-        </div>
-        <button id="addCity">Add City</button>
-      </div>
+      <main id="result" aria-live="polite"></main>
+
+      <footer class="footer">
+        <span>All times automatically adjusted for Daylight Saving Time.</span>
+        <span class="footer-sep">·</span>
+        <span>Saved locally in your browser</span>
+      </footer>
     </div>
-    <div id="result"></div>
+
     <script type="module" src="main.js"></script>
   </body>
 </html>
