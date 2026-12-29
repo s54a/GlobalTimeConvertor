@@ -1,291 +1,134 @@
 .clock {
   position: relative;
-  width: 250px;
-  height: 250px;
-  border-radius: 50%;
-  background-color: #fff;
-  /* border: 5px solid #000; */
-  margin: 1rem 0;
-}
-
-.innerCircle {
-  position: absolute;
-  height: 100%;
   width: 100%;
-  border-radius: 50%;
+  max-width: 196px;
+  aspect-ratio: 1;
+  margin: 0.25rem auto 0.75rem;
+  display: grid;
+  place-items: center;
 }
 
-.clock .number {
-  --rotation: 0;
-  position: absolute;
+.clock-svg {
   width: 100%;
   height: 100%;
-  text-align: center;
-  transform: rotate(var(--rotation));
-  /* font-size: 1.5rem; */
-  /* font-weight: bold; */
-  color: #000;
+  overflow: visible;
+  filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.35));
 }
 
-.clock .number1 {
-  --rotation: 15deg;
+.dial-plate {
+  fill: #0d0e10;
+  stroke: rgba(244, 240, 232, 0.12);
+  stroke-width: 1.25;
+  transition: stroke 220ms ease;
 }
 
-.clock .number2 {
-  --rotation: 30deg;
+.resultTime:hover .dial-plate {
+  stroke: rgba(244, 240, 232, 0.24);
 }
 
-.clock .number3 {
-  --rotation: 45deg;
+.clock-market .dial-plate {
+  stroke: rgba(212, 162, 89, 0.24);
 }
 
-.clock .number4 {
-  --rotation: 60deg;
+.dial-night {
+  fill: rgba(244, 240, 232, 0.02);
 }
 
-.clock .number5 {
-  --rotation: 75deg;
+.dial-day {
+  fill: rgba(244, 240, 232, 0.075);
 }
 
-.clock .number6 {
-  --rotation: 90deg;
+.dial-horizon {
+  stroke: rgba(244, 240, 232, 0.08);
+  stroke-width: 0.75;
+  stroke-dasharray: 2 3;
 }
 
-.clock .number7 {
-  --rotation: 105deg;
+.dial-inner-ring {
+  fill: none;
+  stroke: rgba(244, 240, 232, 0.07);
+  stroke-width: 0.75;
 }
 
-.clock .number8 {
-  --rotation: 120deg;
+.dial-track {
+  fill: none;
+  stroke: rgba(244, 240, 232, 0.065);
 }
 
-.clock .number9 {
-  --rotation: 135deg;
+.dial-sector-fill {
+  fill: rgba(232, 74, 39, 0.14);
 }
 
-.clock .number10 {
-  --rotation: 150deg;
+.dial-sector-arc {
+  fill: none;
+  stroke: var(--accent);
+  stroke-linecap: butt;
 }
 
-.clock .number11 {
-  --rotation: 165deg;
+.clock-market .dial-sector-fill {
+  fill: rgba(212, 162, 89, 0.14);
 }
 
-.clock .number12 {
-  --rotation: 180deg;
+.clock-market .dial-sector-arc {
+  stroke: var(--market);
 }
 
-.clock .number13 {
-  --rotation: 195deg;
+.dial-tick {
+  stroke: rgba(244, 240, 232, 0.24);
+  stroke-width: 1;
+  stroke-linecap: round;
 }
 
-.clock .number14 {
-  --rotation: 210deg;
+.dial-tick-major {
+  stroke: rgba(244, 240, 232, 0.58);
+  stroke-width: 1.4;
 }
 
-.clock .number15 {
-  --rotation: 225deg;
+.dial-label {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 500;
+  fill: rgba(244, 240, 232, 0.56);
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
 }
 
-.clock .number16 {
-  --rotation: 240deg;
+.dial-label-primary {
+  fill: var(--ink);
+  font-weight: 600;
 }
 
-.clock .number17 {
-  --rotation: 255deg;
+.dial-now-group {
+  transform-origin: 110px 110px;
 }
 
-.clock .number18 {
-  --rotation: 270deg;
+.dial-now-hand {
+  stroke: var(--ink);
+  stroke-width: 1.35;
+  stroke-linecap: round;
+  opacity: 0.9;
 }
 
-.clock .number19 {
-  --rotation: 285deg;
+.dial-now-dot {
+  fill: var(--ink);
+  stroke: #0d0e10;
+  stroke-width: 1.5;
 }
 
-.clock .number20 {
-  --rotation: 300deg;
+.clock-open .dial-now-dot {
+  fill: var(--live);
+  filter: drop-shadow(0 0 5px rgba(46, 194, 126, 0.85));
 }
 
-.clock .number21 {
-  --rotation: 315deg;
+.dial-now-pivot {
+  fill: var(--ink);
+  stroke: #0d0e10;
+  stroke-width: 1.5;
 }
 
-.clock .number22 {
-  --rotation: 330deg;
+@media (prefers-reduced-motion: reduce) {
+  .dial-now-group,
+  .dial-plate {
+    transition: none;
+  }
 }
-
-.clock .number23 {
-  --rotation: 345deg;
-}
-
-.clock .shortNumber24 {
-  /* font-size: 0.8rem; */
-  margin: 0.2rem;
-  /* font-weight: normal; */
-  --rotation: 7.5deg;
-}
-.clock .shortNumber1 {
-  /* font-size: 0.8rem; */
-  margin: 0.2rem;
-  /* font-weight: normal; */
-  --rotation: 22.5deg;
-}
-
-.clock .shortNumber2 {
-  /* font-size: 0.8rem; */
-  margin: 0.2rem;
-  /* font-weight: normal; */
-  --rotation: 37.5deg;
-}
-
-.clock .shortNumber3 {
-  /* font-size: 0.8rem; */
-  margin: 0.2rem;
-  /* font-weight: normal; */
-  --rotation: 52.5deg;
-}
-
-.clock .shortNumber4 {
-  /* font-size: 0.8rem; */
-  margin: 0.2rem;
-  /* font-weight: normal; */
-  --rotation: 67.5deg;
-}
-
-.clock .shortNumber5 {
-  /* font-size: 0.8rem; */
-  margin: 0.2rem;
-  /* font-weight: normal; */
-  --rotation: 82.5deg;
-}
-
-.clock .shortNumber6 {
-  /* font-size: 0.8rem; */
-  margin: 0.2rem;
-  /* font-weight: normal; */
-  --rotation: 97.5deg;
-}
-
-.clock .shortNumber7 {
-  /* font-size: 0.8rem; */
-  margin: 0.2rem;
-  /* font-weight: normal; */
-  --rotation: 112.5deg;
-}
-
-.clock .shortNumber8 {
-  /* font-size: 0.8rem; */
-  margin: 0.2rem;
-  /* font-weight: normal; */
-  --rotation: 127.5deg;
-}
-
-.clock .shortNumber9 {
-  /* font-size: 0.8rem; */
-  margin: 0.2rem;
-  /* font-weight: normal; */
-  --rotation: 142.5deg;
-}
-
-.clock .shortNumber10 {
-  /* font-size: 0.8rem; */
-  margin: 0.2rem;
-  /* font-weight: normal; */
-  --rotation: 157.5deg;
-}
-
-.clock .shortNumber11 {
-  /* font-size: 0.8rem; */
-  margin: 0.2rem;
-  /* font-weight: normal; */
-  --rotation: 172.5deg;
-}
-
-.clock .shortNumber12 {
-  /* font-size: 0.8rem; */
-  margin: 0.2rem;
-  /* font-weight: normal; */
-  --rotation: 187.5deg;
-}
-
-.clock .shortNumber13 {
-  /* font-size: 0.8rem; */
-  margin: 0.2rem;
-  /* font-weight: normal; */
-  --rotation: 202.5deg;
-}
-
-.clock .shortNumber14 {
-  /* font-size: 0.8rem; */
-  margin: 0.2rem;
-  /* font-weight: normal; */
-  --rotation: 217.5deg;
-}
-
-.clock .shortNumber15 {
-  /* font-size: 0.8rem; */
-  margin: 0.2rem;
-  /* font-weight: normal; */
-  --rotation: 232.5deg;
-}
-
-.clock .shortNumber16 {
-  /* font-size: 0.8rem; */
-  margin: 0.2rem;
-  /* font-weight: normal; */
-  --rotation: 247.5deg;
-}
-
-.clock .shortNumber17 {
-  /* font-size: 0.8rem; */
-  margin: 0.2rem;
-  /* font-weight: normal; */
-  --rotation: 262.5deg;
-}
-
-.clock .shortNumber18 {
-  /* font-size: 0.8rem; */
-  margin: 0.2rem;
-  /* font-weight: normal; */
-  --rotation: 277.5deg;
-}
-
-.clock .shortNumber19 {
-  /* font-size: 0.8rem; */
-  margin: 0.2rem;
-  /* font-weight: normal; */
-  --rotation: 292.5deg;
-}
-
-.clock .shortNumber20 {
-  /* font-size: 0.8rem; */
-  margin: 0.2rem;
-  /* font-weight: normal; */
-  --rotation: 307.5deg;
-}
-
-.clock .shortNumber21 {
-  /* font-size: 0.8rem; */
-  margin: 0.2rem;
-  /* font-weight: normal; */
-  --rotation: 322.5deg;
-}
-
-.clock .shortNumber22 {
-  /* font-size: 0.8rem; */
-  margin: 0.2rem;
-  /* font-weight: normal; */
-  --rotation: 337.5deg;
-}
-
-.clock .shortNumber23 {
-  /* font-size: 0.8rem; */
-  margin: 0.2rem;
-  /* font-weight: normal; */
-  --rotation: 352.5deg;
-}
-
-/* .clock .number24 {
-  --rotation: 330deg;
-} */
