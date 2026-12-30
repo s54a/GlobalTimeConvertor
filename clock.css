@@ -98,10 +98,6 @@
   font-weight: 600;
 }
 
-.dial-now-group {
-  transform-origin: 110px 110px;
-}
-
 .dial-now-hand {
   stroke: var(--ink);
   stroke-width: 1.35;
@@ -127,7 +123,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .dial-now-group,
   .dial-plate {
     transition: none;
   }
